@@ -16,6 +16,7 @@
   1. **False "Unsaved changes" state on reload:** Tiptap fired an initial `onUpdate` callback on hydration, flipping freshly loaded saved documents to `"Unsaved changes"`. Guarded `handleContentChange` against `latestDraftRef` so unchanged loads stay `"Saved"`.
   2. **Dashboard card excerpt word concatenation:** Stripping HTML tags directly merged adjacent block elements (`<h1>Title</h1><p>Body</p>` → `"TitleBody"`). Updated `extractExcerpt` to insert spaces at closing block tag boundaries before stripping tags.
   3. **Share modal flex overflow & favicon 404:** Added `min-w-0` on the collaborator `<select>` so the Share button aligned cleanly inside modal padding, and added `src/app/icon.svg` to eliminate browser favicon `404` noise.
+  4. **Supabase production `GRANT` permission check:** On initial Vercel production deploy with Supabase's secure-by-default table access setting, `service_role` returned `permission denied for table users`. Surfaced safe non-secret database diagnostics, ran explicit `GRANT USAGE / GRANT ALL` for `service_role`, added those grants into `supabase/schema.sql`, and added a `/tmp` fallback on Vercel read-only filesystems.
 - **SSR Hydration Guard on Tiptap:** Configured `immediatelyRender: false` in `useEditor` to prevent Next.js 15 server/client hydration mismatches.
 
 ## 4. How I Verified Correctness, UX Quality, and Reliability

@@ -9,7 +9,7 @@
 - **`SUBMISSION.md`:** This summary checklist
 
 ## Live Deployment & Walkthrough
-- **Live Product URL:** [REPLACE_WITH_VERCEL_URL]
+- **Live Product URL:** https://ajaia-docs-zeta-puce.vercel.app
 - **Walkthrough Video URL:** [REPLACE_WITH_LOOM_OR_YOUTUBE_URL]
 - **GitHub Repository:** https://github.com/maadan-dev/ajaia-docs
 

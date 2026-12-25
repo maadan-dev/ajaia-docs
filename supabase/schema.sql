@@ -31,6 +31,10 @@ CREATE INDEX IF NOT EXISTS idx_documents_owner ON documents(owner_id);
 CREATE INDEX IF NOT EXISTS idx_shares_user ON document_shares(shared_with_user_id);
 CREATE INDEX IF NOT EXISTS idx_shares_doc ON document_shares(document_id);
 
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO service_role;
+
 -- Seed 3 demo accounts so reviewers can switch users and test sharing immediately.
 INSERT INTO users (id, name, email, role_label, avatar_color) VALUES
   ('user-alice', 'Alice Okafor', 'alice@ajaia.demo', 'Product Lead', '#2563eb'),
