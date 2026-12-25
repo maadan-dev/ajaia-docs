@@ -10,7 +10,8 @@
 
 ## Live Deployment & Walkthrough
 - **Live Product URL:** https://ajaia-docs-zeta-puce.vercel.app
-- **Walkthrough Video URL:** [REPLACE_WITH_LOOM_OR_YOUTUBE_URL]
+- **Walkthrough Video URL:** https://www.loom.com/share/4776290bb6b84e3e8663b605d8d3270d
+- **Google Drive Submission Folder:** https://drive.google.com/drive/folders/1ZPmPiAzOBKp-Bnw5IYYOhgYPK-3fj6Ai?usp=drive_link
 - **GitHub Repository:** https://github.com/maadan-dev/ajaia-docs
 
 ## Seeded Test Accounts (1-Click Switcher in Top-Right Header)
