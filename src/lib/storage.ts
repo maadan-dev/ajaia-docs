@@ -48,7 +48,13 @@ export class LocalFileDocumentStore implements DocumentStore {
   private readonly filePath: string;
 
   constructor(filePath?: string) {
-    this.filePath = filePath || path.join(process.cwd(), ".data", "store.json");
+    if (filePath) {
+      this.filePath = filePath;
+    } else if (process.env.VERCEL) {
+      this.filePath = path.join("/tmp", "ajaia-docs", "store.json");
+    } else {
+      this.filePath = path.join(process.cwd(), ".data", "store.json");
+    }
   }
 
   private ensureStore(): LocalStoreData {
@@ -441,7 +447,7 @@ let cachedStore: DocumentStore | null = null;
 export function getDocumentStore(): DocumentStore {
   if (cachedStore) return cachedStore;
 
-  const url = process.env.SUPABASE_URL?.trim();
+  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)?.trim();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
   if (url && key) {

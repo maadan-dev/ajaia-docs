@@ -15,8 +15,12 @@ export function handleApiError(error: unknown): NextResponse {
   }
 
   console.error("[API Error]", error);
+  const detail =
+    error instanceof Error && error.message.startsWith("Supabase ")
+      ? error.message
+      : "An unexpected server error occurred.";
   return NextResponse.json(
-    { error: { code: "INTERNAL_ERROR", message: "An unexpected server error occurred." } },
+    { error: { code: "INTERNAL_ERROR", message: detail } },
     { status: 500 }
   );
 }
